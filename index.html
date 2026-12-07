@@ -35,7 +35,7 @@
   </form>
 </main>
 <script>
-const BLOBS = [{"s":"idix86eWqmKZPldAA2vcbw==","i":"e+5iGT3C2fVQxWgd","c":"imOgpZEedT0vR6m72bv/llubIYgN1yz5iSI/EDL7B3SaYNrDYDQTIMZVBn83eOiPGw7cLtFrJYvQJ7Pb4aHe4BJRiLvKPzUT4j6uiyaPzKHOSA1j"}];
+const BLOBS = [{"s":"KcYXZJ8tKsc6YGkAvpI+Hw==","i":"tAwYbYklRHQ9DUSg","c":"H6jRdd5KjEHg0syGEZmHMuPzXFIpGFEMn0oeXDxnb8zwRvBidggBRM8YdYpLukaa+CASibevg/px4A0LdJ1K5WFXZ3Iq1XEzPwUWG+6lLnxOl9gl"},{"s":"ipw5xu72Und+X59Gg2RGuQ==","i":"M/6ha0CWJsuUwxoK","c":"HVxbrcyQYRfH5FeRzJIG4eUKoFSNsJJ3OeGEWnPuzsJUmTaxzXXOHJMuCgKD40HeGzfHN75UEJimkr5HWzPpP9mjyVafBfiAsudkPTE59ZG9YsgD"}];
 const COUNT = k => fetch("https://abacus.jasoncameron.dev/hit/jesskuo4-portfolio-cb1a60/" + k, { keepalive: true }).catch(() => {});
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const rest = location.pathname.replace(/^\//, "") + location.search + location.hash;
@@ -67,7 +67,3 @@ document.getElementById("f").addEventListener("submit", async e => {
     err.textContent = "That password didn't work. Try again.";
     btn.disabled = false;
   }
-});
-</script>
-</body>
-</html>
