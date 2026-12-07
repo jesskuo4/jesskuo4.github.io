@@ -35,26 +35,35 @@
   </form>
 </main>
 <script>
-const BLOB = {"s":"ZFIn32kE02lZznNP95fSuQ==","i":"cDzj/u7C+lgNTDqa","c":"c8cpW+A3viPTgoTHHAE9j6BKp2VfVukkqj2BRWFroLDo1SG5LzqVhfQ0TbdYE84qiWa/OYXyZW3W"};
+const BLOBS = [{"s":"idix86eWqmKZPldAA2vcbw==","i":"e+5iGT3C2fVQxWgd","c":"imOgpZEedT0vR6m72bv/llubIYgN1yz5iSI/EDL7B3SaYNrDYDQTIMZVBn83eOiPGw7cLtFrJYvQJ7Pb4aHe4BJRiLvKPzUT4j6uiyaPzKHOSA1j"}];
+const COUNT = k => fetch("https://abacus.jasoncameron.dev/hit/jesskuo4-portfolio-cb1a60/" + k, { keepalive: true }).catch(() => {});
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const rest = location.pathname.replace(/^\//, "") + location.search + location.hash;
 async function unlock(pw) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
-  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(BLOB.s), iterations: 250000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-  const out = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(BLOB.i) }, key, b64(BLOB.c));
-  return new TextDecoder().decode(out);
+  for (const b of BLOBS) {
+    try {
+      const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(b.s), iterations: 250000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      const out = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(b.i) }, key, b64(b.c));
+      return JSON.parse(new TextDecoder().decode(out));
+    } catch {}
+  }
+  throw new Error("no match");
 }
 const saved = sessionStorage.getItem("jk-dest");
 if (saved) location.replace(saved + rest);
+else COUNT("page-views");
 document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
   const btn = document.getElementById("go"), err = document.getElementById("err");
   btn.disabled = true; err.textContent = "";
   try {
-    const dest = await unlock(document.getElementById("pw").value);
-    sessionStorage.setItem("jk-dest", dest);
-    location.replace(dest + rest);
+    const { url, label } = await unlock(document.getElementById("pw").value);
+    sessionStorage.setItem("jk-dest", url);
+    await Promise.race([COUNT("pw-" + label), new Promise(r => setTimeout(r, 800))]);
+    location.replace(url + rest);
   } catch {
+    COUNT("wrong-password");
     err.textContent = "That password didn't work. Try again.";
     btn.disabled = false;
   }
@@ -62,4 +71,3 @@ document.getElementById("f").addEventListener("submit", async e => {
 </script>
 </body>
 </html>
-
