@@ -35,7 +35,7 @@
   </form>
 </main>
 <script>
-const BLOBS = [{"s":"KcYXZJ8tKsc6YGkAvpI+Hw==","i":"tAwYbYklRHQ9DUSg","c":"H6jRdd5KjEHg0syGEZmHMuPzXFIpGFEMn0oeXDxnb8zwRvBidggBRM8YdYpLukaa+CASibevg/px4A0LdJ1K5WFXZ3Iq1XEzPwUWG+6lLnxOl9gl"},{"s":"ipw5xu72Und+X59Gg2RGuQ==","i":"M/6ha0CWJsuUwxoK","c":"HVxbrcyQYRfH5FeRzJIG4eUKoFSNsJJ3OeGEWnPuzsJUmTaxzXXOHJMuCgKD40HeGzfHN75UEJimkr5HWzPpP9mjyVafBfiAsudkPTE59ZG9YsgD"}];
+const BLOBS = [{"s":"Ww6ort2uqfRpUK0HoGXIMg==","i":"5rehZ5ol0C005LqP","c":"vyiq7pVghZe/MRc5v/4cLoEgbbzZA/ytJJ3cCQdwQ+nRxx/TqwQUNd6XMZ9YjvBe125Z6Ko6teS1R3G2f5iXdLAJKBwXFQC8XnT30YYRt6XfIC2q"},{"s":"mOQDcmpUTbtY+ik0eo9IiA==","i":"G8qKPgYKH4fObP9X","c":"QMLwqjXX0sWL6PvTRHpkN8XAWjC60eiTmG+koMApDynZz+l4+Vq5D8lipjshG1Zln81/+xAN35P/BzY7bbNe5XNK0QXiH9/dTngTgwkZbsoquJn3"}];
 const COUNT = k => fetch("https://abacus.jasoncameron.dev/hit/jesskuo4-portfolio-cb1a60/" + k, { keepalive: true }).catch(() => {});
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const rest = location.pathname.replace(/^\//, "") + location.search + location.hash;
